@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bano Qabil - Free IT Training Program</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #2d3748;
+            overflow-x: hidden;
+        }
+
+        /* --- Header Section --- */
+        .site-header {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 3%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            width: 100%;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-area img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f2d22;
+        }
+
+        nav .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2b8f77;
+        }
+
+        .badge-new {
+            background-color: #208068;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 4px;
+            font-weight: bold;
+        }
+
+        .register-btn {
+            background-color: #2b8f77;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            width: 100%;
+            background-color: #ffffff;
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Impact Stats Banner Section --- */
+        .impact-section {
+            background-color: #1a2421;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .section-badge {
+            background-color: rgba(43, 143, 119, 0.15);
+            color: #42bfa1;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .impact-section h2, .offers-section h2, .news-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .impact-section h2 { color: #ffffff; }
+        .offers-section h2, .news-section h2 { color: #0f2d22; text-align: center;}
+
+        .impact-section h2 span, .offers-section h2 span, .news-section h2 span {
+            color: #2b8f77;
+        }
+
+        .sub-subtitle {
+            color: #a0aec0;
+            font-size: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .offers-section .sub-subtitle, .news-section .sub-subtitle {
+            color: #718096;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: left;
+            position: relative;
+        }
+
+        .stat-card h3 {
+            color: #2b8f77;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #cbd5e0;
+            font-size: 14px;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        /* --- What We Offer Section --- */
+        .offers-section, .news-section {
+            padding: 60px 20px;
+            background-color: #ffffff;
+        }
+        .news-section { background-color: #f7fafc; }
+
+        .offers-container, .news-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .offer-card, .news-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid #edf2f7;
+            position: relative;
+        }
+
+        .card-image-wrap {
+            position: relative;
+            width: 100%;
+        }
+
+        .offer-card img, .news-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Force logo design on the 5.0 announcement view to align inside white cards correctly */
+        .news-card .img-contain {
+            object-fit: contain;
+            background-color: #ffffff;
+            padding: 20px;
+        }
+
+        .card-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #2b8f77;
+            font-weight: bold;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            z-index: 10;
+        }
+        .tag-partnership { background-color: #2b8f77; }
+        .tag-announcement { background-color: #dd6b20; }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-date {
+            color: #a0aec0;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-body h3 {
+            font-size: 20px;
+            color: #0f2d22;
+            margin-bottom: 12px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .card-body p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* --- Centering Global Badge Layouts --- */
+        .badge-center {
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="brand-area">
+            <img src="logo.png.png" alt="Bano Qabil Logo">
+            <span class="brand-title">Bano Qabil</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Students <span class="badge-new">New</span></a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Faculty</a></li>
+                <li><a href="#">Campuses</a></li>
+                <li><a href="#">News</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Contact & Complaints</a></li>
+            </ul>
+        </nav>
+        <div>
+            <a href="#" class="register-btn">Register Now</a>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="hero-section">
+        <img src="hafiz-naeem.png.png" alt="Bano Qabil Main Banner">
+    </section>
+
+    <!-- 1. Impact Statistics Section -->
+    <section class="impact-section">
+        <div class="badge-center"><span class="section-badge">Our Impact in Numbers</span></div>
+        <h2>Transforming Lives Through <span>Education</span></h2>
+        <p class="sub-subtitle">Join thousands who have already started their journey to success</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>75,000+</h3>
+                <p>Students Trained</p>
+            </div>
+            <div class="stat-card">
+                <h3>50+</h3>
+                <p>Active Facilities</p>
+            </div>
+            <div class="stat-card">
+                <h3>06</h3>
+                <p>Incubation Centres</p>
+            </div>
+            <div class="stat-card">
+                <h3>29</h3>
+                <p>High Tech Courses</p>
+            </div>
+            <div class="stat-card">
+                <h3>100K+</h3>
+                <p>Registered Tech Employee</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. What We Offer Section -->
+    <section class="offers-section">
+        <div class="badge-center"><span class="section-badge">Our Services</span></div>
+        <h2>What We <span>Offer</span></h2>
+        <p class="sub-subtitle">Comprehensive solutions to transform you from a learner to a professional</p>
+
+        <div class="offers-container">
+            <div class="offer-card">
+                <div class="card-image-wrap">
+                    <span class="card-number">01</span>
+                    <img src="bano qabil people.png" alt="Advanced IT Training">
+                </div>
+                <div class="card-body">
+                    <h3>Advanced IT Training</h3>
+                    <p>Master the digital landscape with our industry-aligned curriculum. We bridge the gap between academic theory and technical proficiency.</p>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="card-image-wrap">
+                    <span class="card-number">02</span>
+                    <img src="bano qabil 2.png" alt="Strategic Incubation Centre">
+                </div>
+                <div class="card-body">
+                    <h3>Strategic Incubation Centre</h3>
+                    <p>Transition from student to professional through hands-on project execution. Build a high-impact portfolio that proves your expertise.</p>
+                </div>
+            </div>
+
+            <div class="offer-card">
+                <div class="card-image-wrap">
+                    <span class="card-number">03</span>
+                    <img src="job.png" alt="Dedicated Job Portal">
+                </div>
+                <div class="card-body">
+                    <h3>Dedicated Job Portal</h3>
+                    <p>We don't just train; we connect. Access exclusive job openings, freelance opportunities, and career coaching to secure your future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. News & Announcements Section -->
+    <section class="news-section">
+        <div class="badge-center"><span class="section-badge">Our Services</span></div>
+        <h2>News & <span>Announcements</span></h2>
+        <p class="sub-subtitle">Stay updated with the latest news, achievements, and developments from Bano Qabil</p>
+
+        <div class="news-container">
+            <!-- Card 1 -->
+            <div class="news-card">
+                <div class="card-image-wrap">
+                    <span class="card-tag tag-partnership">Partnerships</span>
+                    <img src="bano qabil 2.png" alt="Alibaba MoU">
+                </div>
+                <div class="card-body">
+                    <div class="card-date">📅 May 4, 2026</div>
+                    <h3>Alibaba Cloud and Alkhidmat Foundation Pakistan Sign MoU to Advance AI and...</h3>
+                    <p>Alibaba Cloud and Alkhidmat Foundation Pakistan have signed MoU in Islamabad to establish dedicated Alibaba Cloud Training Centers in Pakistan under Alkhidmat's...</p>
+                </div>
+            </div>
+
+            <!-- Card 2 (Featuring your brand-new 5.0.png image!) -->
+            <div class="news-card">
+                <div class="card-image-wrap">
+                    <span class="card-tag tag-announcement">Announcements</span>
+                    <img src="5.0.png" class="img-contain" alt="Bano Qabil 5.0">
+                </div>
+                <div class="card-body">
+                    <div class="card-date">📅 January 16, 2026</div>
+                    <h3>BanoQabil 5.0 — Registration Open</h3>
+                    <p>BanoQabil 5.0 registrations are now open with advanced AI-driven courses. Don't wait — register yourself now.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="news-card">
+                <div class="card-image-wrap">
+                    <span class="card-tag tag-partnership">Partnerships</span>
+                    <img src="bano qabil people.png" alt="CEGA MoU">
+                </div>
+                <div class="card-body">
+                    <div class="card-date">📅 December 4, 2025</div>
+                    <h3>Strategic MoU with CEGA for Gaming & Animation</h3>
+                    <p>Empowering youth and supporting startups to position Pakistan as a regional hub for creative technology in gaming and animation sectors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
